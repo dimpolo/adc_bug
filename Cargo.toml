@@ -1,0 +1,18 @@
+[package]
+name = "adc_bug"
+version = "0.0.0"
+edition = "2024"
+
+[dependencies]
+embassy-stm32 = { version = "0.4.0", features = ["unstable-pac", "stm32u5g9zj"] }
+
+cortex-m-rt = "0.7.0"
+cortex-m = { version = "0.7.7", features = ["critical-section-single-core"] }
+defmt = "1.0.1"
+defmt-rtt = "1.0.0"
+
+[profile.release]
+codegen-units = 1
+opt-level = "s"
+lto = "fat"
+debug = "full"
