@@ -113,7 +113,11 @@ fn main() -> ! {
         spi.mclk_pulses(5000);
         let val = spi.read_adc();
         if val >= 0 {
-            info!("GLITCH val={} after {} good ones", val, good_ones);
+            spi.mclk_pulses(5000);
+            let val2 = spi.read_adc();
+            spi.mclk_pulses(5000);
+            let val3 = spi.read_adc();
+            info!("GLITCH val={} val2={} val3={} after {} good ones", val, val2, val3, good_ones);
             good_ones = 0;
         } else {
             good_ones += 1
